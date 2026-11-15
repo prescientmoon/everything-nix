@@ -41,7 +41,6 @@
 
       github.user = "prescientmoon";
       hub.protocol = "ssh";
-      core.editor = "nvim";
       init.defaultBranch = "main";
       rebase.autoStash = true;
 

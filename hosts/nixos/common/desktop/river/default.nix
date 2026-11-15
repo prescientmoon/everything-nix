@@ -36,6 +36,7 @@ in
       pkgs.pamixer # Volume control
       pkgs.brightnessctl # Brightness control
       pkgs.playerctl # Media control
+      pkgs.anyrun # App launcher
     ];
 
     # TODO: make this use nothing but infinite impermanence
