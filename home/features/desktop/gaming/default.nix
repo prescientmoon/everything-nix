@@ -12,7 +12,7 @@
     # ./seventh-beat-games.nix
     # ./steins-gate.nix
     ./system-erasure.nix
-    # ./thekla.nix
+    ./thekla.nix
     ./touhou.nix
     # ./ultrakill.nix
     ./vvvvvv.nix

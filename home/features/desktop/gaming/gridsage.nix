@@ -1,4 +1,3 @@
-{ config, ... }:
 {
   satellite.games.entries.cogmind = {
     name = "Cogmind";

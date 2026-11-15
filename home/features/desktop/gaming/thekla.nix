@@ -1,8 +1,12 @@
-{ config, ... }:
+{ pkgs, ... }:
 let
-  persistentStateDir = config.satellite.persistence.at.state.bounds.source;
-  dir = "${persistentStateDir}/thekla";
-  winePrefix = "${dir}/prefix";
+  # The game refuses to save if the save directory is bind mounted / a
+  # symlink... We therefore sync things manually.
+  syncOotss = pkgs.writeShellScript "order-of-the-sinking-star-sync" ''
+    ${pkgs.unison}/bin/unison -auto -batch \
+      "$STATE/prefix" \
+      "$WINEPREFIX/drive_c/users/moon/Saved Games/Order of the Sinking Star"
+  '';
 in
 {
   satellite.games.entries.braid = {
@@ -16,8 +20,8 @@ in
     '';
 
     script = "umu";
-    file = "${dir}/braid-steam-install/braid64_d3d11_final.exe";
-    inherit winePrefix;
+    file = "steam/braid64_d3d11_final.exe";
+    paths = [ "AppData/Roaming/Braid, Anniversary Edition" ];
 
     assets = {
       poster = ./assets/braid/grid.png;
@@ -27,12 +31,14 @@ in
     };
   };
 
-  satellite.games.entries.ootss = {
+  satellite.games.entries.order-of-the-sinking-star = {
     name = "Order of the Sinking Star";
 
     script = "umu";
-    file = "${winePrefix}/drive_c/users/moon/Games/Order of the Sinking Star/sinking_star.exe";
-    inherit winePrefix;
+    file = "steam/sinking_star.exe";
+
+    exec.pre = syncOotss;
+    exec.post = syncOotss;
 
     assets = {
       poster = ./assets/ootss/grid.jpg;

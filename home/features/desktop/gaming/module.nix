@@ -105,6 +105,18 @@ let
           '';
         };
 
+        exec.pre = lib.mkOption {
+          type = lib.types.nullOr lib.types.pathInStore;
+          default = null;
+          description = "Command to run before launching the game";
+        };
+
+        exec.post = lib.mkOption {
+          type = lib.types.nullOr lib.types.pathInStore;
+          default = null;
+          description = "Command to run after shutting down the game";
+        };
+
         wine.prefix = lib.mkOption {
           type = lib.types.str;
           default = config.script;
@@ -197,13 +209,17 @@ let
             USER = wineUser;
           };
 
+          commonVars = {
+            STATE = concatPaths [ cfg.state config.state ];
+          };
+
           envVars =
             if config.script == "umu" then
-              wineVars // protonOpts
+              wineVars // protonOpts // commonVars
             else if config.script == "wine" then
-              wineVars
+              wineVars // commonVars
             else
-              { };
+              commonVars;
 
           command =
             if config.script == "umu" then
@@ -229,13 +245,14 @@ let
         pkgs.writeShellScript "launch-${config.id}" ''
           set -euo pipefail
           cd "$(dirname "$(realpath "${config.filePath}")")"
-          ${
-            lib.pipe envVars [
-              (lib.mapAttrsToList (k: v: ''${k}="${v}"''))
-              (lib.concatStringsSep " ")
-            ]
-          } ${historia}/bin/historia ${historiaDbPath} "${config.historiaId}" \
+          ${lib.pipe envVars [
+            (lib.mapAttrsToList (k: v: ''export ${k}="${v}"''))
+            (lib.concatStringsSep "\n")
+          ]}
+          ${lib.optionalString (config.exec.pre != null) config.exec.pre}
+          ${historia}/bin/historia ${historiaDbPath} "${config.historiaId}" \
             ${lib.escapeShellArgs (command ++ config.args)}
+          ${lib.optionalString (config.exec.post != null) config.exec.post}
         '';
     };
   # }}}
