@@ -102,6 +102,7 @@ sops-rekey:
   import subprocess
 
   paths = glob.glob("./**/secrets.yaml", recursive=True)
+  paths += glob.glob("./**/secrets.user.yaml", recursive=True)
   for file in paths:
     print(f"🔑 Rekeying {file}")
     subprocess.run(["sops", "updatekeys", "--yes", file], check=True)
