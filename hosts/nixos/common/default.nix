@@ -33,7 +33,7 @@ let
     ./services/gaming.nix
     ./services/graphical.nix
     ./services/greetd.nix
-    ./services/kanata
+    ./services/keyzorn
     ./services/nginx.nix
     ./services/oci.nix
     ./services/openssh.nix

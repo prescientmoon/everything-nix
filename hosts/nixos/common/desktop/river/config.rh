@@ -109,10 +109,10 @@ windowrules [
 startup [
 	dbus-update-activation-environment --all --systemd
 	fcitx5
-	anyrun daemon
 	foot --server
 	awww-daemon
 	awww img $XDG_CONFIG_HOME/wallpaper
+	anyrun daemon
 ]
 
 env {

@@ -3,9 +3,10 @@ let
   # The game refuses to save if the save directory is bind mounted / a
   # symlink... We therefore sync things manually.
   syncOotss = pkgs.writeShellScript "order-of-the-sinking-star-sync" ''
-    ${pkgs.unison}/bin/unison -auto -batch \
-      "$STATE/prefix" \
-      "$WINEPREFIX/drive_c/users/moon/Saved Games/Order of the Sinking Star"
+    SAVEA="$STATE/prefix"
+    SAVEB="$WINEPREFIX/drive_c/users/moon/Saved Games/Order of the Sinking Star"
+    mkdir -p "$SAVEA" "$SAVEB"
+    ${pkgs.unison}/bin/unison -auto -batch "$SAVEA" "$SAVEB"
   '';
 in
 {

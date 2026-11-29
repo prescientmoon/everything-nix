@@ -32,7 +32,7 @@
       maxEntries = 7;
     };
 
-    extraCss = # css
+    extraCss = # CSS
       ''
         /* {{{ Global overrides */
         window,

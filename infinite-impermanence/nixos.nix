@@ -7,7 +7,7 @@
   ...
 }:
 let
-  logLevel = "DEBUG";
+  logLevel = "INFO";
 
   elib = pkgs.callPackage ./lib.nix { };
   cfg = config.satellite.persistence;

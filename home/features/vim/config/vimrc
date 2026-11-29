@@ -233,6 +233,7 @@ set wildignore+=**/*.ico
 set wildignore+=**/*.webp
 set wildignore+=**/*.gif
 set wildignore+=**/*.pdf
+set wildignore+=**/*.aseprite
 set wildignore+=**/secrets*.yaml
 set wildignore+=**/flake.lock
 

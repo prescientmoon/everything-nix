@@ -38,6 +38,9 @@
     # shimmeringmoon.url = "git+ssh://forgejo@ssh.git.moonythm.dev/prescientmoon/shimmeringmoon.git";
     # shimmeringmoon.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
+    angelfold.url = "git+ssh://git@github.com/prescientmoon/angelfold.git?ref=main";
+    angelfold.flake = false;
+
     nihil.url = "github:prescientmoon/nihil";
     # nihil.url = "git+ssh://forgejo@ssh.git.moonythm.dev/prescientmoon/nihil.git";
     nihil.flake = false;
@@ -67,11 +70,12 @@
       inherit (self) outputs;
       forAllSystems = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
 
-      specialArgs = system: {
+      specialArgs = system: rec {
         inherit inputs outputs;
 
         upkgs = inputs.nixpkgs-unstable.legacyPackages.${system};
         spkgs = inputs.starlitpkgs.legacyPackages.${system};
+        moon = import inputs.angelfold { pkgs = upkgs; };
       };
     in
     # }}}

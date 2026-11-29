@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "angelfold": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795469969,
+        "narHash": "sha256-EGu1/EMsm8B2VIlKeoZ3QG3KhEdE5rRvV/50I4FqBko=",
+        "ref": "main",
+        "rev": "42eef3b9c58a06b736afc742265cb7c79312a84d",
+        "revCount": 761,
+        "type": "git",
+        "url": "ssh://git@github.com/prescientmoon/angelfold.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@github.com/prescientmoon/angelfold.git"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -409,6 +426,7 @@
     },
     "root": {
       "inputs": {
+        "angelfold": "angelfold",
         "base16-schemes": "base16-schemes",
         "disko": "disko",
         "firefox-addons": "firefox-addons",

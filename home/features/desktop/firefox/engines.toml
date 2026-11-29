@@ -85,6 +85,12 @@ aliases = ["@mdn"]
 url     = "https://developer.mozilla.org/en-US/search"
 param   = "q"
 icon    = "https://developer.mozilla.org/favicon.ico"
+
+["SDL"]
+aliases = ["@sdl"]
+url     = "https://wiki.libsdl.org/wiki/search"
+param   = "q"
+icon    = "https://libsdl.org/favicon.ico"
 # }}}
 # {{{ Gaming
 ["Steam"]

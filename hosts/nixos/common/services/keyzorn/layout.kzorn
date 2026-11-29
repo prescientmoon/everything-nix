@@ -1,0 +1,162 @@
+template :34k
+	q           w e r t y u i     o   p
+	a           s d f g h j k     l   scln
+	lshift|n102 z x c v n m comma dot slash
+	lalt space ralt|rctrl b
+fini
+
+layers @global @qwerty @colemak @sturdy
+layers @purple @red @blue
+layers @lower-greek @upper-greek @romanian
+layers @math-general @logic @set-theory @double-struck
+
+mask @main : @global @colemak
+mask @alpha : @qwerty @colemak @sturdy
+mask @alpha-plus : @romanian @double-struck @lower-greek
+
+poset @alpha > @global
+poset @red @blue > @alpha
+poset @purple > @red @blue
+poset @alpha-plus > @purple
+poset @math-general > @alpha-plus
+poset @logic @set-theory > @math-general
+poset @upper-greek > @lower-greek
+
+bind template @qwerty :34k
+	q w e r t y u i     o   p
+	a s d f g h j k     l   scln
+	z x c v b n m comma dot apos
+	@red space @blue _
+fini
+
+bind template @colemak :34k
+	q w f p b j l u     y   scln
+	a r s t g m n e     i   o
+	x z c d v k h comma dot apos
+	@red space @blue _
+fini
+
+bind template @sturdy :34k
+	v m l c p x   f o    u    j
+	s t r d y dot n a    e    i
+	z k q g w b   h apos scln comma
+	@red space @blue _
+fini
+
+bind @global b>n toggle chording
+bind @qwerty b>b toggle @qwerty|@colemak
+bind @colemak b>b toggle @colemak|@sturdy
+bind @sturdy b>b toggle @sturdy|@qwerty
+
+bind @alpha left left
+bind @alpha right right
+bind @alpha up up
+bind @alpha down down
+
+bind template @red :34k
+	n1 n2 n3 n4 n5 home pgdn pgup end   del
+	n6 n7 n8 n9 n0 left down up   right _
+	_  _  _  _  _  _    _    _    _     _
+	_ _ @purple _
+fini
+
+bind template @blue :34k
+	S/eq    S/n2  S/n3 S/n4 S/n5    S/dash   S/n7 S/n8  grv S/grv
+	S/comma S/lsq lsq  S/n9 S/slash S/bslash dash slash eq  S/scln
+	S/dot   S/rsq rsq  S/n0 S/n1    '—       S/n6 _     _   S/apos
+	@purple bslash _ _
+fini
+
+bind template @purple :34k
+	f1  f2  f3 f4 f5  caps copy  next  volu bru
+	f6  f7  f8 f9 f10 undo paste pause vold brd
+	f11 f12 _  _  _   _    cut   prev  mute _
+	_ _ _ _
+fini
+
+bind @alpha f+j sticky @romanian
+bind template @romanian :34k
+	'Ă  'Â  'Ș  _  _  _  _  'Î  'Ț  _
+	'ă  'â  'ș  _  _  _  _  'î  'ț  _
+	_   _   _   _  _  _  _  _   _   _
+	_ _ _ _
+fini
+
+bind @global w+e|i+o sticky @lower-greek
+bind template @lower-greek :34k
+	_   'ς  'ε  'ρ  'τ  'υ  'θ  'ι  'ο  'π
+	'α  'σ  'δ  'ψ  'γ  'η  'ξ  'κ  'λ  _
+	'ζ  'χ  'φ  'ω  'β  'ν  'μ  _   _   _
+	_ _ _ _
+fini
+
+bind @lower-greek w+e|i+o sticky @upper-greek
+bind template @upper-greek :34k
+	_   'Σ  'Ε  'Ρ  'Τ  'Υ  'Θ  'Ι  'Ο  'Π
+	'Α  'Σ  'Δ  'Ψ  'Γ  'Η  'Ξ  'Κ  'Λ  _
+	'Ζ  'Χ  'Φ  'Ω  'Β  'Ν  'Μ  _   _   _
+	_ _ _ _
+fini
+
+bind @global w+r|u+o @double-struck
+bind template @double-struck :34k
+	'ℚ  '𝕎  '𝔼  'ℝ  '𝕋  '𝕐  '𝕌  '𝕀  '𝕆  'ℙ
+	'𝔸  '𝕊  'ⅅ  '𝔽  '𝔾  'ℍ  '𝕁  '𝕂  '𝕃  _
+	'ℤ  '𝕏  'ℂ  '𝕍  '𝔹  'ℕ  '𝕄  _   _   _
+	_ _ _ _
+fini
+
+bind @global e+r|u+i @math-general
+bind template @math-general :34k
+	'⋄ _ _ _ _ _ _ '∗ '≝ '√
+	_  _ _ _ _ _ _ '∘ '≔ '≡
+	_  _ _ _ _ _ _ '∙ '≕ '_
+	@logic _ @set-theory _
+fini
+
+bind template @set-theory :34k
+	'∅ '⊉ '⊈ '⊊ '⊋ '⨂ '⨁ '⊕ '⊗ '∞
+	'⊄ '⊇ '⊆ '∈ '∋ '∏ '∐ '⋃ '⋂ _
+	'⊅ '⊃ '⊂ '∉ '∌ '∑ '⊔ '∪ '∩ _
+	_ _ _ _
+fini
+
+bind template @logic :34k
+	'□ '⇓ '⇑ '⊤ '⊥ '⋀ '⋁ '∨ '∧ _
+	'⇔ '⇐ '⇒ '→ '← '⊢ '⊨ '∀ '∃ _
+	'⇎ '⇍ '⇏ '↛ '↚ '⊬ '⊭ '¬ '∄ _
+	_ _ _ _
+fini
+
+bind @global g+h bspace
+bind @global d+f tab
+bind @global q+w esc
+bind @global e+f enter
+bind @global n+l rmeta
+
+bind @global j+k f10
+bind @global c+p f11
+bind @global j+i f12
+
+bind @global n+l+k rmeta/p
+bind @global n+l+q rmeta/n1 bind @global n+l+w rmeta/n2
+bind @global n+l+e rmeta/n3 bind @global n+l+r rmeta/n4
+bind @global n+l+t rmeta/n5 bind @global n+l+a rmeta/n6
+bind @global n+l+s rmeta/n7 bind @global n+l+d rmeta/n8
+bind @global n+l+f rmeta/n9 bind @global n+l+g rmeta/n0
+
+bind @global a+s     lalt
+bind @global   s+d   lshift
+bind @global   s  +f lctrl
+bind @global a+s+d   lalt/lshift
+bind @global a+s  +f lalt/lctrl
+bind @global   s+d+f lctrl/lshift
+bind @global a+s+d+f lalt/lctrl/lshift
+
+bind @global     l+scln ralt
+bind @global   k+l      rshift
+bind @global j  +l      rctrl
+bind @global   k+l+scln ralt/rshift
+bind @global j  +l+scln ralt/rctrl
+bind @global j+k+l      rctrl/rshift
+bind @global j+k+l+scln ralt/rctrl/rshift

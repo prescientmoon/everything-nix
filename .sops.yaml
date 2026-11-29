@@ -65,4 +65,5 @@ creation_rules:
       - age:
         - *prescientmoon_tethys
         - *prescientmoon_calypso
+        - *prescientmoon_dione
         - *hermes
