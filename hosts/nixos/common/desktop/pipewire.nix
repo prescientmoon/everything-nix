@@ -4,6 +4,7 @@
   config = lib.mkIf config.satellite.machine.interactible {
     environment.systemPackages = [
       pkgs.alsa-utils # alsamixer is very useful for tweaking volume levels!
+      pkgs.pulseaudio # I use pact at times...
     ];
 
     security.rtkit.enable = config.satellite.machine.graphical;

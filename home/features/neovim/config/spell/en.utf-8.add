@@ -1,5 +1,6 @@
 3x3
 3x3x3
+aaa
 aaaa
 Aaaa
 aaaaa
@@ -9,6 +10,7 @@ aaaaaaa
 Aaaaaaaa
 aaaaaaaaa
 aaaaaaaaaa
+aaaaaaaaaaa
 aaaaaaaaaaaa
 aaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaa
@@ -32,6 +34,7 @@ Adelin's
 adjoint
 adjoints
 adjunction
+adjunctions
 adjοint
 Adriel
 Aegleseeker
@@ -66,6 +69,7 @@ Apachiței
 AppImage
 Arcaea
 Arcaea's
+ARG
 arghhh
 Ari
 arity
@@ -89,8 +93,11 @@ Autoload
 autostart
 avizo
 Avrămescu
+awa
 awawa
 axiomatizable
+Azad
+Azali
 Baba
 Babanother
 Babas
@@ -99,6 +106,7 @@ backend's
 backends
 badddd
 Baer sum
+Balatro
 Bandcamp
 banlist
 base16
@@ -111,6 +119,7 @@ Beyblade
 bg
 BG
 bidegree
+bifiber
 bigraded
 bilinearity
 bitfield
@@ -186,6 +195,8 @@ Codazzi
 codegen
 Codegen
 codomain
+cofiber
+cofibers
 cofibration
 cofibrations
 cofinal
@@ -335,12 +346,15 @@ filetype
 filetypes
 Filip
 fillery
+fineeee
 fini
 Finix
 Fionn
 fixpoint
 fixpoints
+fixup
 Fixup
+fizzlers
 Flavius
 FluffyChat
 FMF
@@ -364,6 +378,7 @@ fuckkk
 Fuckkkk
 FUCKKKKK
 fuckkkkkkkkkk
+Fuckkkkkkkkkkkk
 fuckup
 functorial
 functoriality
@@ -371,6 +386,7 @@ funsies
 furledverse
 FuryForged
 fuwa'd
+fwens
 fzf
 fzy
 GADT
@@ -403,6 +419,7 @@ Gor
 goto
 Grafana
 grapplehook
+greenlight
 GRIMGROOVE
 grinded
 Groningen
@@ -448,7 +465,9 @@ Hiii
 Hiiii
 hiisi
 historia
+hitboxes
 HiTNEX ViRTUAL SHiFTERZ
+HLSL
 hmmm
 Hmmm
 Hmph
@@ -475,6 +494,7 @@ hypotheticals
 hyprland
 Hyprland
 hyprlang
+Iași
 idk
 Idris
 ilist
@@ -502,6 +522,7 @@ isofibrations
 itch.io
 ITG
 Iuli
+Iuli's
 Jackbox
 Jaimers
 jank
@@ -551,12 +572,14 @@ Langston
 lapetus
 Lassulus
 Lastest
+layouting
 lazygit
 leaderboards
 Lev's
 Lex
 Lexing
 Liao
+libinput
 Lidl
 lilie
 Lilie
@@ -571,6 +594,7 @@ lokesh
 lol
 lookaheads
 loooots
+lowkey
 LSP
 Lua
 LUKS
@@ -687,10 +711,12 @@ npm
 NPM
 nullary
 nullhomotopic
+nullsequence
 nvim
 nya
 OG
 Ok
+okie
 Okie
 omg
 OMG
@@ -704,11 +730,13 @@ OV
 overanalyzing
 OverlayFS
 overworld
+Parabox
 params
 path
 path/!
 Patreon
 Payoneer
+PDEs
 per se
 Pewdiepie
 PFP
@@ -721,6 +749,8 @@ pilish
 Pipewire
 platformer
 playset
+playtest
+playtesters
 plex
 PNG
 pointwise
@@ -756,6 +786,8 @@ PureScript's
 pushout
 pushouts
 Pushouts
+pweaseee
+pwetty
 Qbittorrent
 Quad9
 quickfix
@@ -777,6 +809,7 @@ recursing
 Redmi
 Regenesis
 regexes
+reify
 relativization
 relativized
 renamings
@@ -810,6 +843,7 @@ scrollers
 SDA
 SDF
 SDL
+SDL2
 sdlfksjdlfjwelrkj
 SDVX
 seergdb
@@ -823,6 +857,7 @@ SFX
 SHA
 SHA256
 shader
+shadercross
 shaderfurl
 shaders
 Shaders
@@ -942,6 +977,7 @@ TODOs
 Tokaku
 Tokaku's
 Toolshed
+toplevel
 toslaw
 Touhou
 Traptrix
@@ -961,6 +997,7 @@ TypeScript
 typoed
 typst
 u16
+u32
 u8
 UB
 UBO
@@ -976,6 +1013,7 @@ uncapitalized
 unclickbaiting
 uncurrying
 undercurl
+Undertale
 undos
 Unflag
 Unflagged
@@ -1001,6 +1039,7 @@ Vaush
 Vec2
 Vect
 Vendread
+vibecoded
 vimgrep
 vimscript
 VLANs
@@ -1011,6 +1050,7 @@ Vulkan
 vyc
 Waaa
 Wacca
+wah
 Waow
 Wassup
 webdev
@@ -1027,7 +1067,9 @@ whoaaaa
 WIP
 wireguard
 witchy
+Wizz
 woagg
+woah
 Woah
 Wookash
 Woolie
@@ -1045,6 +1087,7 @@ YCS
 yeaaaaaah
 YOMI
 Yoneda
+YouTubers
 Yubel
 Yu-Gi-Oh!
 yugitubers
@@ -1067,35 +1110,24 @@ zpools
 ZSTD
 λ
 Ω
-adjunctions
-nullsequence
-cofiber
-cofibers
-bifiber
-aaaaaaaaaaa
-fixup
-fineeee
-YouTubers
-wah
-okie
-Fuckkkkkkkkkkkk
-toplevel
-fizzlers
-fwens
-libinput
-woah
-lowkey
-Wizz
-HLSL
-shadercross
-greenlight
-Undertale
-SDL2
-Balatro
-hitboxes
-Parabox
-playtesters
-reify
-playtest
-u32
-aaa
+denoising
+oof
+Moonen
+threesweeper
+AOC
+arsyutlarostaT
+PuzzleScript
+M2
+Orozco
+multi-BLD
+BLD
+Meilongs
+fizzler
+aaaaaaaa
+demake
+Arvi
+Necrodanced
+cowsay
+haaaaaaaard
+Arrythmeow
+cotn

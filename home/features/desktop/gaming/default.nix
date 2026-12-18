@@ -3,7 +3,7 @@
     ./module.nix
 
     ./baba-is-you.nix
-    # ./crypt-of-the-necrodancer.nix
+    ./crypt-of-the-necrodancer.nix
     ./edopro.nix
     ./gridsage.nix
     ./misc.nix

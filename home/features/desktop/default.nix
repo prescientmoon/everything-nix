@@ -66,6 +66,14 @@
         ${_ pkgs.libnotify} "Run ocr on area with output \"$(${wl-paste})\""
       '';
 
+      wl-ocr-desktop = pkgs.makeDesktopItem {
+        name = "wl-ocr";
+        desktopName = "wl-ocr";
+        type = "Application";
+        terminal = false;
+        exec = lib.getExe wl-ocr;
+      };
+
       wl-qr = pkgs.writeShellScriptBin "wl-qr" ''
         set -euo pipefail # Fail on errors and whatnot
         ${_ pkgs.grim} -g "$(${_ pkgs.slurp})" -t ppm - \
@@ -74,6 +82,14 @@
           | ${wl-copy}
         ${_ pkgs.libnotify} "Scanned QR code with output \"$(${wl-paste})\""
       '';
+
+      wl-qr-desktop = pkgs.makeDesktopItem {
+        name = "wl-qr";
+        desktopName = "wl-qr";
+        type = "Application";
+        terminal = false;
+        exec = lib.getExe wl-qr;
+      };
       # }}}
       # {{{ Screenshotting
       wl-ss-area = pkgs.writeShellScriptBin "wl-ss-area" ''
@@ -114,6 +130,14 @@
 
         ${_ pkgs.libnotify} "Uploaded file to $url"
       '';
+
+      wl-tmp-desktop = pkgs.makeDesktopItem {
+        name = "wl-tmp";
+        desktopName = "wl-tmp";
+        type = "Application";
+        terminal = false;
+        exec = lib.getExe wl-tmp;
+      };
       # }}}
     in
     with pkgs;
@@ -151,8 +175,11 @@
 
       libnotify # Send notifications
       wl-tmp
+      wl-tmp-desktop
       wl-ocr
+      wl-ocr-desktop
       wl-qr
+      wl-qr-desktop
       wl-ss-area
       wl-ss-screen
     ];

@@ -20,7 +20,7 @@ let
     {
       name = "libera";
       host = "irc.libera.chat";
-      join = "#libera";
+      join = "#libera,#sdl,#zig";
     }
     {
       name = "hackint";

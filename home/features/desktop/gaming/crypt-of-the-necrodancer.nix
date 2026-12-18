@@ -4,17 +4,10 @@
   lib,
   ...
 }:
-let
-  persistentStateDir = config.satellite.persistence.at.state.bounds.source;
-  steamDir = "${config.xdg.dataHome}/Steam";
-in
 {
   satellite.games.entries.crypt-of-the-necrodancer = {
     name = "Crypt of the NecroDancer";
-    developers = [
-      "Brace Yourself Games"
-      "Blitworks"
-    ];
+    developers = [ "Brace Yourself Games" "Blitworks" ];
     release = "2015-04-23";
     description = ''
       Crypt of the NecroDancer is an award winning hardcore roguelike rhythm
@@ -23,8 +16,12 @@ in
       collection! 
     '';
 
-    file = "${persistentStateDir}/crypt-of-the-necrodancer/state/start.sh";
+    file = "game/NecroDancer64/NecroDancer";
     script = "steam-run";
+    paths = [ 
+      "${config.xdg.dataHome}/NecroDancer"
+      "${config.xdg.configHome}/NecroDancer"
+    ];
 
     assets = {
       poster = ./assets/crypt/grid.png;
@@ -34,16 +31,7 @@ in
     };
   };
 
-  satellite.persistence.at.state.at.crypt-of-the-necrodancer.directories = [
-    "${config.xdg.dataHome}/NecroDancer"
-    "${config.xdg.configHome}/NecroDancer"
-  ];
-
-  satellite.persistence.at.cache.at.crypt-of-the-necrodancer.directories = [
-    "${config.xdg.cacheHome}/NecroDancer"
-  ];
-
-  # This service is responsible for unpacking mods dowlnoaded from the Steam
+  # This service is responsible for unpacking mods downloaded from the Steam
   # workshop into the correct location the GOG version of the game can access.
   # TODO(2026-04-11): make this able to handle downloadable dungeons
   # TODO(2026-09-15): generalize this to unpacking workshop content for other
@@ -53,8 +41,9 @@ in
     Service.Restart = "on-failure";
     Service.ExecStart =
       let
+        steamDir = "${config.xdg.dataHome}/Steam";
         workshopContent = "${steamDir}/steamapps/workshop/content/247080";
-        gameDir = "${persistentStateDir}/crypt-of-the-necrodancer/state/game/";
+        gameDir = "${config.satellite.games.state}/crypt-of-the-necrodancer/game/";
         cryptSteamImporter = pkgs.writeShellScript "crypt-steam-importer" ''
           set -euo pipefail # Fail on errors and whatnot
           for file in ${workshopContent}/*/*; do 

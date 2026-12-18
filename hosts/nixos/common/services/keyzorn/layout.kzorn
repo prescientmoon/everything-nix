@@ -134,6 +134,10 @@ bind @global q+w esc
 bind @global e+f enter
 bind @global n+l rmeta
 
+bind @global enter enter
+bind @global tab tab
+bind @global esc esc
+
 bind @global j+k f10
 bind @global c+p f11
 bind @global j+i f12

@@ -148,7 +148,7 @@ input {
 				scroll_method two_finger
 				tap_to_click true
 				click_method clickfinger
-				disable_while_typing true
+				disable_while_typing false
 			}
 		}
 	}
